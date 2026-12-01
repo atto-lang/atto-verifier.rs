@@ -25,3 +25,7 @@ Run the tests with `cargo test --locked`.
 This checker proves only the declared affine interval property. Source contract extraction, an SMT backend and proof artifacts are future work.
 
 This project covers the scope proposed under `atto-verify.rs`.
+
+## Input limits
+
+Standard input is limited to 1 MiB.
