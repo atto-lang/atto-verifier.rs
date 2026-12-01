@@ -1,15 +1,27 @@
-# atto-verifier.rs
+# Verify a bounded integer transition invariant
 
-Gradual verification of Atto contracts using SMT solving, counterexamples and checkable proof artifacts.
+Check that every pair of values in two inclusive intervals satisfies an output interval after addition. Report a concrete counterexample when the invariant fails.
 
-## First milestone
+## Input
 
-Prove a supported invariant and produce a counterexample for a failing contract.
+Provide one row `STATE_MIN STATE_MAX DELTA_MIN DELTA_MAX OUT_MIN OUT_MAX` using signed 64-bit integers. Arithmetic is widened to avoid boundary overflow.
 
-## Related proposals
+## Run
+
+```sh
+cargo run --locked < examples/input.txt
+```
+
+Expected stdout:
+
+```text
+counterexample state=3 delta=2 result=5
+```
+
+Run the tests with `cargo test --locked`.
+
+## Current scope
+
+This checker proves only the declared affine interval property. Source contract extraction, an SMT backend and proof artifacts are future work.
 
 This project covers the scope proposed under `atto-verify.rs`.
-
-## Status
-
-This repository currently documents the proposed scope.
