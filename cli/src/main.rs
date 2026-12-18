@@ -99,3 +99,40 @@ mod tests {
         assert!(run("2 1 0 0 0 1", &[]).is_err());
     }
 }
+
+#[cfg(test)]
+mod exhaustive_interval_tests {
+    use super::*;
+
+    #[test]
+    fn widened_extrema_match_exhaustive_integer_oracle() {
+        let intervals: Vec<_> = (-2_i64..=2)
+            .flat_map(|lo| (lo..=2).map(move |hi| (lo, hi)))
+            .collect();
+        for &(a, b) in &intervals {
+            for &(c, d) in &intervals {
+                for &(e, f) in &intervals {
+                    let expected = (a..=b)
+                        .all(|x| (c..=d).all(|y| (e..=f).contains(&(x + y))));
+                    let actual = run(&format!("{a} {b} {c} {d} {e} {f}"), &[]).unwrap();
+                    assert_eq!(actual == "invariant holds for declared intervals\n", expected);
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn signed_boundary_counterexamples_do_not_wrap() {
+        let lo = i64::MIN;
+        let hi = i64::MAX;
+        for (value, delta) in [(lo, -1), (hi, 1)] {
+            let expected = i128::from(value) + i128::from(delta);
+            let actual = run(&format!("{value} {value} {delta} {delta} {lo} {hi}"), &[])
+                .unwrap();
+            assert_eq!(
+                actual,
+                format!("counterexample state={value} delta={delta} result={expected}\n")
+            );
+        }
+    }
+}
