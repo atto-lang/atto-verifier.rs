@@ -90,7 +90,7 @@ mod tests {
     #[test]
     fn example() {
         assert_eq!(
-            run(include_str!("../examples/input.txt"), &[]).unwrap(),
+            run(include_str!("../../examples/input.txt"), &[]).unwrap(),
             "counterexample state=3 delta=2 result=5\n"
         );
     }
